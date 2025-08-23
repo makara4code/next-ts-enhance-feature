@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import { Geist, Geist_Mono } from "next/font/google";
 import { siteConfig, generateWebsiteJsonLd } from "@/lib/seo";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -100,6 +101,7 @@ export default function RootLayout({
           {JSON.stringify(websiteJsonLd)}
         </Script>
         {children}
+        <Analytics />
       </body>
     </html>
   );
