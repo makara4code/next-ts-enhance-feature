@@ -5,11 +5,50 @@
   --foreground: #171717;
 }
 
-@theme inline {
+@theme {
+  /* Color system */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+
+  /* Typography system */
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  /* Prose typography configuration for articles */
+  --prose-body: var(--foreground);
+  --prose-headings: var(--foreground);
+  --prose-lead: #6b7280;
+  --prose-links: #2563eb;
+  --prose-bold: var(--foreground);
+  --prose-counters: #6b7280;
+  --prose-bullets: #d1d5db;
+  --prose-hr: #e5e7eb;
+  --prose-quotes: var(--foreground);
+  --prose-quote-borders: #e5e7eb;
+  --prose-captions: #6b7280;
+  --prose-code: var(--foreground);
+  --prose-pre-code: #e5e7eb;
+  --prose-pre-bg: #1f2937;
+  --prose-th-borders: #d1d5db;
+  --prose-td-borders: #e5e7eb;
+
+  /* Dark mode prose colors */
+  --prose-invert-body: #d1d5db;
+  --prose-invert-headings: #ffffff;
+  --prose-invert-lead: #9ca3af;
+  --prose-invert-links: #60a5fa;
+  --prose-invert-bold: #ffffff;
+  --prose-invert-counters: #9ca3af;
+  --prose-invert-bullets: #4b5563;
+  --prose-invert-hr: #374151;
+  --prose-invert-quotes: #f3f4f6;
+  --prose-invert-quote-borders: #374151;
+  --prose-invert-captions: #9ca3af;
+  --prose-invert-code: #ffffff;
+  --prose-invert-pre-code: #d1d5db;
+  --prose-invert-pre-bg: #0f172a;
+  --prose-invert-th-borders: #4b5563;
+  --prose-invert-td-borders: #374151;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -19,8 +58,745 @@
   }
 }
 
+/* Tailwind v4 Prose Utilities */
+@utility prose {
+  color: var(--prose-body);
+  max-width: 65ch;
+
+  /* Typography scale */
+  font-size: 1rem;
+  line-height: 1.75;
+
+  /* Headings */
+  & :where(h1, h2, h3, h4, h5, h6) {
+    color: var(--prose-headings);
+    font-weight: 600;
+    line-height: 1.25;
+    margin-top: 2em;
+    margin-bottom: 1em;
+  }
+
+  & :where(h1) {
+    font-size: 2.25em;
+    margin-top: 0;
+    margin-bottom: 0.8888889em;
+  }
+
+  & :where(h2) {
+    font-size: 1.5em;
+    margin-top: 2em;
+    margin-bottom: 1em;
+  }
+
+  & :where(h3) {
+    font-size: 1.25em;
+    margin-top: 1.6em;
+    margin-bottom: 0.6em;
+  }
+
+  /* Paragraphs */
+  & :where(p) {
+    margin-top: 1.25em;
+    margin-bottom: 1.25em;
+  }
+
+  & :where([class~="lead"]) {
+    color: var(--prose-lead);
+    font-size: 1.25em;
+    line-height: 1.6;
+    margin-top: 1.2em;
+    margin-bottom: 1.2em;
+  }
+
+  /* Links */
+  & :where(a) {
+    color: var(--prose-links);
+    text-decoration: underline;
+    font-weight: 500;
+  }
+
+  & :where(a:hover) {
+    color: var(--prose-links);
+    text-decoration: none;
+  }
+
+  /* Lists */
+  & :where(ul, ol) {
+    margin-top: 1.25em;
+    margin-bottom: 1.25em;
+    padding-left: 1.625em;
+  }
+
+  & :where(li) {
+    margin-top: 0.5em;
+    margin-bottom: 0.5em;
+  }
+
+  & :where(ul > li) {
+    position: relative;
+    padding-left: 0.375em;
+  }
+
+  & :where(ul > li::before) {
+    content: "";
+    position: absolute;
+    background-color: var(--prose-bullets);
+    border-radius: 50%;
+    width: 0.375em;
+    height: 0.375em;
+    top: calc(0.875em - 0.1875em);
+    left: -0.75em;
+  }
+
+  /* Code */
+  & :where(code) {
+    color: var(--prose-code);
+    font-weight: 600;
+    font-size: 0.875em;
+  }
+
+  & :where(code):not(:where(pre *)) {
+    background-color: #f3f4f6;
+    padding: 0.125em 0.25em;
+    border-radius: 0.25em;
+    font-size: 0.875em;
+  }
+
+  /* Blockquotes */
+  & :where(blockquote) {
+    font-weight: 500;
+    font-style: italic;
+    color: var(--prose-quotes);
+    border-left-width: 0.25rem;
+    border-left-color: var(--prose-quote-borders);
+    quotes: "\201C" "\201D" "\2018" "\2019";
+    margin-top: 1.6em;
+    margin-bottom: 1.6em;
+    padding-left: 1em;
+  }
+
+  /* Tables */
+  & :where(table) {
+    width: 100%;
+    table-layout: auto;
+    text-align: left;
+    margin-top: 2em;
+    margin-bottom: 2em;
+    font-size: 0.875em;
+    line-height: 1.7142857;
+  }
+
+  & :where(thead) {
+    border-bottom-width: 1px;
+    border-bottom-color: var(--prose-th-borders);
+  }
+
+  & :where(thead th) {
+    color: var(--prose-headings);
+    font-weight: 600;
+    vertical-align: bottom;
+    padding-right: 0.5714286em;
+    padding-bottom: 0.5714286em;
+    padding-left: 0.5714286em;
+  }
+
+  & :where(tbody tr) {
+    border-bottom-width: 1px;
+    border-bottom-color: var(--prose-td-borders);
+  }
+
+  & :where(tbody td) {
+    vertical-align: baseline;
+    padding-top: 0.5714286em;
+    padding-right: 0.5714286em;
+    padding-bottom: 0.5714286em;
+    padding-left: 0.5714286em;
+  }
+}
+
+/* Dark mode prose */
+@utility prose-invert {
+  & :where(h1, h2, h3, h4, h5, h6) {
+    color: var(--prose-invert-headings);
+  }
+
+  & {
+    color: var(--prose-invert-body);
+  }
+
+  & :where([class~="lead"]) {
+    color: var(--prose-invert-lead);
+  }
+
+  & :where(a) {
+    color: var(--prose-invert-links);
+  }
+
+  & :where(strong) {
+    color: var(--prose-invert-bold);
+  }
+
+  & :where(code):not(:where(pre *)) {
+    background-color: #374151;
+    color: var(--prose-invert-code);
+  }
+
+  & :where(blockquote) {
+    color: var(--prose-invert-quotes);
+    border-left-color: var(--prose-invert-quote-borders);
+  }
+
+  & :where(ul > li::before) {
+    background-color: var(--prose-invert-bullets);
+  }
+
+  & :where(hr) {
+    border-color: var(--prose-invert-hr);
+  }
+
+  & :where(thead th) {
+    color: var(--prose-invert-headings);
+    border-bottom-color: var(--prose-invert-th-borders);
+  }
+
+  & :where(tbody tr) {
+    border-bottom-color: var(--prose-invert-td-borders);
+  }
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-mono), Arial, Helvetica, sans-serif;
+}
+
+/* VS Code theme variables */
+:root {
+  --vscode-bg-light: #f8f9fa;
+  --vscode-bg-dark: #1e1e1e;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --tw-prose-pre-bg: var(--vscode-bg-dark);
+  }
+}
+
+.dark {
+  --tw-prose-pre-bg: var(--vscode-bg-dark);
+}
+
+/* Article Content Styles */
+.article-content {
+  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  line-height: 1.7;
+}
+
+.article-content h2 {
+  font-size: 1.875rem; /* 30px */
+  font-weight: 700;
+  color: #111827; /* gray-900 */
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+  line-height: 1.2;
+}
+
+.article-content h3 {
+  font-size: 1.5rem; /* 24px */
+  font-weight: 600;
+  color: #111827; /* gray-900 */
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+  line-height: 1.3;
+}
+
+.article-content p {
+  margin-bottom: 1.5rem;
+  color: #374151; /* gray-700 */
+  line-height: 1.7;
+}
+
+.article-content ul {
+  margin-bottom: 1.5rem;
+  padding-left: 1.5rem;
+  color: #374151; /* gray-700 */
+}
+
+.article-content li {
+  margin-bottom: 0.5rem;
+  line-height: 1.6;
+}
+
+.article-content li strong {
+  font-weight: 600;
+  color: #111827; /* gray-900 */
+}
+
+.article-content pre {
+  background-color: #f3f4f6; /* gray-100 */
+  border-radius: 0.5rem;
+  padding: 1.5rem;
+  margin: 1.5rem 0;
+  overflow-x: auto;
+  border: 1px solid #e5e7eb; /* gray-200 */
+}
+
+.article-content code {
+  font-family: var(--font-geist-mono), "Courier New", monospace;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: #1f2937; /* gray-800 */
+}
+
+.article-content p code {
+  background-color: #f3f4f6; /* gray-100 */
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+  font-size: 0.875rem;
+  color: #dc2626; /* red-600 */
+  font-weight: 500;
+}
+
+/* Dark mode styles */
+@media (prefers-color-scheme: dark) {
+  .article-content h2,
+  .article-content h3 {
+    color: #f9fafb; /* gray-50 */
+  }
+
+  .article-content p,
+  .article-content ul,
+  .article-content li {
+    color: #d1d5db; /* gray-300 */
+  }
+
+  .article-content li strong {
+    color: #f9fafb; /* gray-50 */
+  }
+
+  .article-content pre {
+    background-color: #1f2937; /* gray-800 */
+    border-color: #374151; /* gray-700 */
+  }
+
+  .article-content code {
+    color: #e5e7eb; /* gray-200 */
+  }
+
+  .article-content p code {
+    background-color: #374151; /* gray-700 */
+    color: #fbbf24; /* amber-400 */
+  }
+}
+
+/* Explicit dark mode class support */
+.dark .article-content h2,
+.dark .article-content h3 {
+  color: #f9fafb; /* gray-50 */
+}
+
+.dark .article-content p,
+.dark .article-content ul,
+.dark .article-content li {
+  color: #d1d5db; /* gray-300 */
+}
+
+.dark .article-content li strong {
+  color: #f9fafb; /* gray-50 */
+}
+
+.dark .article-content pre {
+  background-color: #1f2937; /* gray-800 */
+  border-color: #374151; /* gray-700 */
+}
+
+.dark .article-content code {
+  color: #e5e7eb; /* gray-200 */
+}
+
+.dark .article-content p code {
+  background-color: #374151; /* gray-700 */
+  color: #fbbf24; /* amber-400 */
+}
+
+/* Responsive design for mobile devices */
+@media (max-width: 768px) {
+  .article-content h2 {
+    font-size: 1.5rem; /* 24px */
+    margin-top: 2rem;
+  }
+
+  .article-content h3 {
+    font-size: 1.25rem; /* 20px */
+    margin-top: 1.5rem;
+  }
+
+  .article-content pre {
+    padding: 1rem;
+    margin: 1rem 0;
+    font-size: 0.8rem;
+    border-radius: 0.375rem;
+  }
+
+  .article-content code {
+    font-size: 0.8rem;
+  }
+
+  .article-content p code {
+    font-size: 0.8rem;
+    padding: 0.2rem 0.4rem;
+  }
+}
+
+/* Enhanced code block styling with syntax highlighting hints */
+.article-content pre code {
+  display: block;
+  white-space: pre;
+  word-wrap: normal;
+  tab-size: 2;
+}
+
+/* Better list styling */
+.article-content ul {
+  list-style-type: disc;
+}
+
+.article-content ul li::marker {
+  color: #6b7280; /* gray-500 */
+}
+
+.dark .article-content ul li::marker {
+  color: #9ca3af; /* gray-400 */
+}
+
+/* Improved spacing for first elements */
+.article-content > *:first-child {
+  margin-top: 0;
+}
+
+.article-content > *:last-child {
+  margin-bottom: 0;
+}
+
+/* Prism.js VS Code Dark Modern Theme */
+code[class*="language-"],
+pre[class*="language-"] {
+  color: #cccccc;
+  background: none;
+  font-family: var(--font-geist-mono), "Courier New", monospace;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  text-align: left;
+  white-space: pre-wrap;
+  word-spacing: normal;
+  word-break: break-word;
+  word-wrap: break-word;
+  tab-size: 2;
+  hyphens: none;
+}
+
+pre[class*="language-"] {
+  padding: 1.5rem;
+  margin: 1.5rem 0;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  background: #1e1e1e;
+  position: relative;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  word-break: break-word;
+}
+
+:not(pre) > code[class*="language-"],
+pre[class*="language-"] {
+  background: #1e1e1e;
+}
+
+/* Inline code */
+:not(pre) > code[class*="language-"] {
+  padding: 0.1em;
+  border-radius: 0.3em;
+  white-space: normal;
+}
+
+/* VS Code Dark Modern syntax highlighting */
+.token.comment,
+.token.prolog,
+.token.doctype,
+.token.cdata {
+  color: #6a9955;
+  font-style: italic;
+}
+
+.token.punctuation {
+  color: #cccccc;
+}
+
+.token.property,
+.token.tag,
+.token.constant,
+.token.symbol,
+.token.deleted {
+  color: #569cd6;
+}
+
+.token.boolean,
+.token.number {
+  color: #b5cea8;
+}
+
+.token.selector,
+.token.attr-name,
+.token.string,
+.token.char,
+.token.builtin,
+.token.inserted {
+  color: #ce9178;
+}
+
+.token.operator,
+.token.entity,
+.token.url,
+.language-css .token.string,
+.style .token.string,
+.token.variable {
+  color: #9cdcfe;
+}
+
+.token.atrule,
+.token.attr-value,
+.token.function,
+.token.class-name {
+  color: #dcdcaa;
+}
+
+.token.keyword {
+  color: #569cd6;
+}
+
+.token.regex,
+.token.important {
+  color: #d16969;
+}
+
+.token.important,
+.token.bold {
+  font-weight: bold;
+}
+
+.token.italic {
+  font-style: italic;
+}
+
+.token.entity {
+  cursor: help;
+}
+
+/* Light mode overrides */
+@media (prefers-color-scheme: light) {
+  code[class*="language-"],
+  pre[class*="language-"] {
+    color: #000000;
+  }
+
+  pre[class*="language-"] {
+    background: #f8f9fa;
+    overflow: hidden;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    word-break: break-word;
+  }
+
+  :not(pre) > code[class*="language-"],
+  pre[class*="language-"] {
+    background: #f8f9fa;
+  }
+
+  .token.comment,
+  .token.prolog,
+  .token.doctype,
+  .token.cdata {
+    color: #008000;
+  }
+
+  .token.property,
+  .token.tag,
+  .token.constant,
+  .token.symbol,
+  .token.deleted {
+    color: #0000ff;
+  }
+
+  .token.boolean,
+  .token.number {
+    color: #098658;
+  }
+
+  .token.selector,
+  .token.attr-name,
+  .token.string,
+  .token.char,
+  .token.builtin,
+  .token.inserted {
+    color: #a31515;
+  }
+
+  .token.operator,
+  .token.entity,
+  .token.url,
+  .language-css .token.string,
+  .style .token.string,
+  .token.variable {
+    color: #001080;
+  }
+
+  .token.atrule,
+  .token.attr-value,
+  .token.function,
+  .token.class-name {
+    color: #795e26;
+  }
+
+  .token.keyword {
+    color: #0000ff;
+  }
+}
+
+/* Dark mode explicit class support */
+.dark code[class*="language-"],
+.dark pre[class*="language-"] {
+  color: #cccccc;
+}
+
+.dark pre[class*="language-"] {
+  background: #1e1e1e;
+  overflow: hidden;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  word-break: break-word;
+}
+
+.dark :not(pre) > code[class*="language-"],
+.dark pre[class*="language-"] {
+  background: #1e1e1e;
+}
+
+.dark .token.comment,
+.dark .token.prolog,
+.dark .token.doctype,
+.dark .token.cdata {
+  color: #6a9955;
+}
+
+.dark .token.property,
+.dark .token.tag,
+.dark .token.constant,
+.dark .token.symbol,
+.dark .token.deleted {
+  color: #569cd6;
+}
+
+.dark .token.boolean,
+.dark .token.number {
+  color: #b5cea8;
+}
+
+.dark .token.selector,
+.dark .token.attr-name,
+.dark .token.string,
+.dark .token.char,
+.dark .token.builtin,
+.dark .token.inserted {
+  color: #ce9178;
+}
+
+.dark .token.operator,
+.dark .token.entity,
+.dark .token.url,
+.dark .language-css .token.string,
+.dark .style .token.string,
+.dark .token.variable {
+  color: #9cdcfe;
+}
+
+.dark .token.atrule,
+.dark .token.attr-value,
+.dark .token.function,
+.dark .token.class-name {
+  color: #dcdcaa;
+}
+
+.dark .token.keyword {
+  color: #569cd6;
+}
+
+/* Copy button styling adjustments */
+.group:hover .opacity-0 {
+  opacity: 1 !important;
+}
+
+/* Copy button base styles */
+.group button {
+  z-index: 10;
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(4px);
+}
+
+/* Light mode copy button */
+@media (prefers-color-scheme: light) {
+  .group button {
+    background-color: rgba(0, 0, 0, 0.7) !important;
+    color: white !important;
+  }
+
+  .group button:hover {
+    background-color: rgba(0, 0, 0, 0.8) !important;
+  }
+}
+
+/* Dark mode copy button */
+@media (prefers-color-scheme: dark) {
+  .group button {
+    background-color: rgba(55, 65, 81, 0.9) !important;
+    color: #d1d5db !important;
+  }
+
+  .group button:hover {
+    background-color: rgba(75, 85, 99, 0.9) !important;
+    color: white !important;
+  }
+}
+
+/* Explicit dark mode class support */
+.dark .group button {
+  background-color: rgba(55, 65, 81, 0.9) !important;
+  color: #d1d5db !important;
+}
+
+.dark .group button:hover {
+  background-color: rgba(75, 85, 99, 0.9) !important;
+  color: white !important;
+}
+
+/* Ensure copy button is visible on focus and hover */
+button:focus,
+.group:hover button,
+.group:focus-within button {
+  opacity: 1 !important;
+}
+
+/* Make sure the code block container allows for absolute positioning */
+.group {
+  position: relative;
+}
+
+/* Tooltip positioning */
+.group button + div {
+  position: absolute;
+  top: -2.5rem;
+  right: 0;
+  z-index: 30;
 }
